@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bản dịch tiếng Việt (values-vi/) — gốc tiếng Anh ở values/ -->
+<resources>
+    <string name="app_name">TgVault</string>
+
+    <!-- Điều hướng -->
+    <string name="tab_files">Tệp</string>
+    <string name="tab_transfers">Truyền tải</string>
+    <string name="tab_settings">Cài đặt</string>
+
+    <!-- Màn hình Tệp -->
+    <string name="files_empty_title">Chưa có tệp nào</string>
+    <string name="files_empty_message">Tải tệp đầu tiên lên ổ đĩa Telegram của bạn.</string>
+
+    <!-- Màn hình Truyền tải -->
+    <string name="transfers_empty_title">Chưa có truyền tải</string>
+    <string name="transfers_empty_message">Các tác vụ tải lên/tải về sẽ hiện ở đây.</string>
+
+    <!-- Màn hình Cài đặt -->
+
+    <!-- Thông báo truyền tải (M3) -->
+    <string name="notif_channel_progress">Tiến trình truyền tải</string>
+    <string name="notif_channel_alerts">Thông báo truyền tải</string>
+    <string name="notif_summary_title">Đang truyền tải</string>
+    <string name="notif_summary_text">↑ %1$d · ↓ %2$d · %3$d%%</string>
+    <string name="notif_upload_done_title">Tải lên hoàn tất</string>
+    <string name="notif_download_done_title">Tải xuống hoàn tất</string>
+    <string name="notif_error_title">Truyền tải thất bại</string>
+
+    <!-- Onboarding (M4) -->
+    <string name="action_back">Quay lại</string>
+    <string name="onb_welcome_message">Lưu tệp của bạn trong một kênh Telegram riêng tư — chia nhỏ an toàn, đồng bộ tự động.</string>
+    <string name="onb_welcome_privacy">Tệp nằm trong kênh CỦA BẠN. Dùng Telegram làm kho lưu trữ nằm ngoài mục đích chính của nền tảng — hãy giữ bản sao lưu cho dữ liệu quan trọng.</string>
+    <string name="onb_start">Bắt đầu</string>
+    <string name="onb_create_bot_title">Tạo bot của bạn</string>
+    <string name="onb_create_bot_intro">Bot là chìa khoá để app nói chuyện với Telegram. Tạo trong một phút:</string>
+    <string name="onb_create_bot_step1">Mở @BotFather trong Telegram</string>
+    <string name="onb_create_bot_step2">Gửi /newbot và đặt tên</string>
+    <string name="onb_create_bot_step3">Chép token mà BotFather đưa</string>
+    <string name="onb_open_botfather">Mở @BotFather</string>
+    <string name="onb_have_token">Tôi đã có token</string>
+    <string name="onb_enter_token_title">Nhập token bot</string>
+    <string name="onb_enter_token_hint">Dán token từ @BotFather. Token được mã hoá, chỉ nằm trên máy này.</string>
+    <string name="onb_token_label">Token bot</string>
+    <string name="onb_paste">Dán</string>
+    <string name="onb_check_token">Kiểm tra</string>
+    <string name="onb_token_ok">Đã kết nối @%1$s</string>
+    <string name="onb_error_invalid_token">Token không đúng. Kiểm tra rồi dán lại.</string>
+    <string name="onb_error_network">Không có kết nối. Kiểm tra mạng rồi thử lại.</string>
+    <string name="onb_error_unknown">Có lỗi xảy ra. Vui lòng thử lại.</string>
+    <string name="onb_channel_title">Kết nối channel</string>
+    <string name="onb_channel_intro">Tạo một channel RIÊNG TƯ, rồi thêm bot làm quản trị với 3 quyền: Đăng, Xoá, Ghim tin.</string>
+    <string name="onb_channel_waiting">Đang chờ bạn thêm bot…</string>
+    <string name="onb_channel_manual_hint">Hoặc nhập tay channel:</string>
+    <string name="onb_channel_manual_label">@username hoặc id -100…</string>
+    <string name="onb_channel_manual_submit">Dùng channel này</string>
+    <string name="onb_error_channel">Không thấy channel. Kiểm tra id/username và đảm bảo bot đã là admin.</string>
+    <string name="onb_rights_title">Kiểm tra quyền</string>
+    <string name="onb_rights_channel">Channel: %1$s</string>
+    <string name="onb_rights_checking">Đang kiểm tra quyền của bot…</string>
+    <string name="onb_right_post">Đăng tin</string>
+    <string name="onb_right_delete">Xoá tin</string>
+    <string name="onb_right_pin">Ghim tin</string>
+    <string name="onb_rights_fix_hint">Thiếu quyền: mở cài đặt channel → Quản trị viên → bot của bạn → bật các quyền còn thiếu. Nếu đã bật đủ, chờ vài giây rồi bấm Kiểm tra lại (Telegram đôi khi cập nhật chậm).</string>
+    <string name="onb_rights_recheck">Kiểm tra lại</string>
+    <string name="onb_done_title">Xong rồi!</string>
+    <string name="onb_done_message">Ổ Telegram của bạn đã kết nối. Bắt đầu tải tệp đầu tiên lên nào.</string>
+
+    <!-- Files (M5) -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Huỷ</string>
+    <string name="files_root">Gốc</string>
+    <string name="files_uploading">Đang tải lên…</string>
+    <string name="files_upload">Tải lên</string>
+    <string name="files_new_folder">Thư mục mới</string>
+    <string name="files_rename">Đổi tên</string>
+    <string name="files_trash">Chuyển vào thùng rác</string>
+    <string name="files_name_label">Tên</string>
+    <string name="files_search_hint">Tìm tệp</string>
+    <string name="files_search_empty">Không tìm thấy tệp</string>
+    <string name="desc_close_search">Đóng tìm kiếm</string>
+    <string name="desc_search">Tìm kiếm</string>
+    <string name="desc_sort">Sắp xếp</string>
+    <string name="desc_more_actions">Thêm tuỳ chọn</string>
+    <string name="files_sort_name">Tên</string>
+    <string name="files_sort_date">Ngày</string>
+    <string name="files_sort_size">Kích thước</string>
+
+    <!-- Transfers + share (M6) -->
+    <string name="tr_pause">Tạm dừng</string>
+    <string name="tr_resume">Tiếp tục</string>
+    <string name="tr_cancel">Huỷ</string>
+    <string name="tr_retry">Thử lại</string>
+    <string name="tr_state_queued">Chờ</string>
+    <string name="tr_state_running">Đang chạy</string>
+    <string name="tr_state_paused">Tạm dừng</string>
+    <string name="tr_state_failed">Lỗi</string>
+    <string name="tr_state_done">Xong</string>
+    <string name="tr_state_cancelled">Đã huỷ</string>
+    <string name="files_download">Tải về</string>
+    <string name="files_share">Chia sẻ</string>
+    <string name="share_received">Đang thêm vào hàng đợi tải lên…</string>
+
+    <!-- Player (M9+ streaming) -->
+    <string name="player_title">Đang phát</string>
+    <string name="player_buffering">Đang tải stream…</string>
+    <string name="player_error">Không phát được tệp này. Kiểm tra kết nối rồi thử lại.</string>
+
+    <!-- Mã hoá đầu-cuối (M7) -->
+    <string name="onb_enc_title">Mã hoá đầu-cuối</string>
+    <string name="onb_enc_body">Mã hoá tệp ngay trên máy trước khi tải lên — chỉ bạn đọc được, kể cả Telegram cũng không. Có thể bật sau trong Cài đặt.</string>
+    <string name="onb_enc_warning">Mất passphrase = mất toàn bộ tệp đã mã hoá, chúng tôi không thể khôi phục.</string>
+    <string name="onb_enc_passphrase">Passphrase (tối thiểu 8 ký tự)</string>
+    <string name="onb_enc_passphrase_confirm">Nhập lại passphrase</string>
+    <string name="onb_enc_mismatch">Passphrase nhập lại không khớp</string>
+    <string name="onb_enc_ack">Tôi hiểu và đã ghi nhớ passphrase</string>
+    <string name="onb_enc_enable">Bật mã hoá</string>
+    <string name="onb_enc_skip">Để sau</string>
+    <string name="set_encryption">Mã hoá đầu-cuối</string>
+    <string name="set_encryption_sub">Chỉ mã hoá tệp upload sau khi bật; tệp cũ giữ nguyên</string>
+    <string name="set_encryption_disable_title">Tắt mã hoá?</string>
+    <string name="set_encryption_disable_body">Chỉ các tệp upload sau đó không mã hoá. Tệp đã mã hoá vẫn mở được bình thường.</string>
+    <string name="set_encryption_wrong_pass">Passphrase không đúng</string>
+    <string name="action_confirm">Xác nhận</string>
+
+    <!-- Khoá app (M7-5) -->
+    <string name="lock_title">TgVault đang khoá</string>
+    <string name="lock_pin_hint">PIN</string>
+    <string name="lock_unlock">Mở khoá</string>
+    <string name="lock_wrong_pin">PIN không đúng</string>
+    <string name="lock_use_biometric">Dùng sinh trắc học</string>
+    <string name="lock_biometric_title">Mở khoá TgVault</string>
+    <string name="lock_biometric_cancel">Dùng PIN</string>
+    <string name="set_applock">Khoá app</string>
+    <string name="set_applock_pin_title">Đặt PIN (4–8 chữ số)</string>
+    <string name="set_applock_pin_confirm">Nhập lại PIN</string>
+    <string name="set_applock_pin_mismatch">PIN nhập lại không khớp</string>
+    <string name="set_applock_change_pin">Đổi PIN</string>
+    <string name="set_applock_old_pin">PIN hiện tại</string>
+    <string name="set_applock_wrong_old">PIN hiện tại không đúng</string>
+    <string name="set_applock_timeout">Khoá sau</string>
+    <string name="set_applock_timeout_immediately">Ngay khi vào nền</string>
+    <string name="set_applock_timeout_1m">1 phút</string>
+    <string name="set_applock_timeout_5m">5 phút</string>
+    <string name="set_applock_timeout_10m">10 phút</string>
+    <string name="set_applock_disable_title">Tắt khoá app?</string>
+    <string name="set_applock_disable_body">PIN sẽ bị xoá và app không khoá khi vào nền nữa.</string>
+
+    <!-- Sao lưu / khôi phục index (M8) -->
+    <string name="set_backup">Sao lưu index</string>
+    <string name="set_backup_last">Lần cuối: %1$s</string>
+    <string name="set_backup_never">Chưa sao lưu lần nào</string>
+    <string name="set_backup_now">Sao lưu ngay</string>
+    <string name="set_backup_restore">Khôi phục từ Telegram</string>
+    <string name="set_backup_restore_confirm_title">Khôi phục index từ Telegram?</string>
+    <string name="set_backup_restore_confirm_body">Danh mục tệp cục bộ sẽ bị THAY THẾ bằng bản sao lưu. Tệp đã tải về máy không bị ảnh hưởng.</string>
+    <string name="set_backup_passphrase_title">Bản sao lưu có mã hoá</string>
+    <string name="set_backup_passphrase_hint">Nhập passphrase đã đặt khi bật mã hoá</string>
+    <string name="backup_ok">Đã sao lưu xong</string>
+    <string name="backup_fail">Sao lưu thất bại — kiểm tra kết nối</string>
+    <string name="restore_ok">Khôi phục xong</string>
+    <string name="restore_not_found">Không tìm thấy bản sao lưu trong tin ghim</string>
+    <string name="restore_wrong_pass">Passphrase không đúng</string>
+    <string name="restore_fail">Khôi phục thất bại — dữ liệu cục bộ giữ nguyên</string>
+
+    <!-- Xung đột + khôi phục onboarding (M8-3/M8-5) -->
+    <string name="conflict_title">Có bản sao lưu mới hơn (r%1$d)</string>
+    <string name="conflict_body">Bản sao lưu trên Telegram mới hơn dữ liệu máy này. Khôi phục bản cloud, hoặc giữ bản đang có trên máy.</string>
+    <string name="conflict_restore">Khôi phục bản cloud</string>
+    <string name="conflict_keep_local">Giữ bản máy này</string>
+    <string name="onb_restore_title">Tìm thấy bản sao lưu</string>
+    <string name="onb_restore_body">Channel này có bản sao lưu index TgVault (r%1$d). Khôi phục danh mục tệp?</string>
+    <string name="onb_restore_action">Khôi phục</string>
+    <string name="onb_restore_skip">Bắt đầu trống</string>
+    <string name="onb_restore_working">Đang khôi phục…</string>
+    <string name="preview_error">Không xem trước được tệp này</string>
+    <string name="preview_text_truncated">… (chỉ hiển thị 1 MiB đầu)</string>
+    <string name="tab_trash">Thùng rác</string>
+    <string name="trash_title">Thùng rác</string>
+    <string name="trash_empty">Thùng rác trống</string>
+    <string name="trash_empty_message">Tệp và thư mục bạn xoá sẽ được giữ tạm ở đây để khôi phục khi cần.</string>
+    <string name="trash_restore">Khôi phục</string>
+    <string name="trash_delete_forever">Xoá vĩnh viễn</string>
+    <string name="trash_delete_confirm_title">Xoá vĩnh viễn?</string>
+    <string name="trash_delete_confirm_body">Mục này và nội dung bên trong sẽ bị xoá vĩnh viễn khỏi kho Telegram.</string>
+    <string name="trash_banner">Mục trong thùng rác tự động xoá sau 30 ngày.</string>
+    <string name="player_retry">Thử lại</string>
+    <string name="update_title">Có bản mới %1$s</string>
+    <string name="update_now">Cập nhật</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_retry">Thử lại</string>
+    <string name="update_error_download">Tải bản cập nhật thất bại — kiểm tra mạng rồi bấm Cập nhật để thử lại</string>
+    <string name="update_error_install">Không mở được trình cài đặt — hãy cài thủ công từ GitHub Releases</string>
+    <string name="set_update">Cập nhật</string>
+    <string name="set_update_check">Kiểm tra cập nhật</string>
+    <string name="set_update_current">Phiên bản hiện tại: %1$s</string>
+    <string name="set_update_latest">Bạn đang dùng bản mới nhất</string>
+    <string name="set_update_failed">Không kiểm tra được cập nhật — hãy kiểm tra mạng hoặc thử lại sau</string>
+    <string name="set_tdlib">Tăng tốc video (MTProto)</string>
+    <string name="set_tdlib_hint">Phát video tải trực tiếp từ Datacenter Telegram qua MTProto (TDLib) thay vì Bot API — nhanh hơn hẳn. Lấy API ID và API Hash tại my.telegram.org → API development tools.</string>
+    <string name="set_tdlib_api_id">API ID</string>
+    <string name="set_tdlib_api_hash">API Hash</string>
+    <string name="set_tdlib_enable">Lưu &amp; bật</string>
+    <string name="set_tdlib_disable">Tắt</string>
+    <string name="set_tdlib_on">Đang bật — video phát qua MTProto</string>
+    <string name="set_update_channel">Kênh cập nhật</string>
+    <string name="set_channel_stable">Chính thức</string>
+    <string name="set_channel_beta">Beta</string>
+    <string name="set_channel_beta_note">Beta nhận bản mới ngay sau mỗi lần CI build — có thể kém ổn định. Chuyển về Chính thức có hiệu lực khi có bản chính thức mới hơn bản hiện tại (Android không cho cài lùi phiên bản).</string>
+
+    <!-- M10-6: Giới thiệu & giấy phép -->
+    <string name="set_about">Giới thiệu &amp; giấy phép</string>
+    <string name="about_tagline">TgVault biến channel Telegram riêng tư của bạn thành ổ đám mây cá nhân — chia nhỏ, mã hoá và do bạn kiểm soát.</string>
+    <string name="about_version">Phiên bản %1$s</string>
+    <string name="about_risk_body">Tệp nằm trong channel Telegram của CHÍNH BẠN qua Bot API/MTProto — đây không phải tính năng lưu trữ chính thức của Telegram. Thay đổi chính sách/giới hạn của Telegram có thể ảnh hưởng khả dụng, hãy giữ thêm bản sao lưu khác cho dữ liệu quan trọng. TgVault là app độc lập, không liên kết với Telegram.</string>
+    <string name="about_licenses">Giấy phép mã nguồn mở</string>
+    <string name="about_licenses_body">TgVault được xây dựng trên phần mềm mã nguồn mở:\n\n• Jetpack Compose, Room, WorkManager, DataStore, Navigation, Hilt, Biometric, Splashscreen, Media3 ExoPlayer — Apache License 2.0\n• Kotlin, kotlinx.coroutines, kotlinx.serialization — Apache License 2.0\n• OkHttp, Retrofit — Apache License 2.0\n• Coil — Apache License 2.0\n• Timber — Apache License 2.0\n• Tink — Apache License 2.0\n• Bouncy Castle — Bouncy Castle Licence (kiểu MIT)\n• tdl-coroutines — Apache License 2.0\n• TDLib — Boost Software License 1.0\n• LeakCanary (chỉ bản debug) — Apache License 2.0\n• Material Symbols — Apache License 2.0</string>
+    <string name="donate_section_title">Ủng hộ tác giả</string>
+    <string name="donate_description">Chọn phương thức thanh toán để ủng hộ TgVault tiếp tục phát triển.</string>
+    <string name="donate_mbbank">MBBank</string>
+    <string name="donate_qr_title">Ủng hộ qua %1$s</string>
+    <string name="donate_mbbank_qr_desc">Quét mã VietQR MBBank bằng ứng dụng ngân hàng để chuyển khoản.</string>
+    <string name="donate_thanks">Cảm ơn bạn đã ủng hộ tác giả phát triển ứng dụng.</string>
+    <string name="action_close">Đóng</string>
+    <string name="preview_image_title">Xem trước ảnh</string>
+    <string name="preview_zoom_in">Phóng to</string>
+    <string name="preview_zoom_out">Thu nhỏ</string>
+    <string name="preview_reset_zoom">Đặt lại thu phóng</string>
+    <string name="player_play">Phát video</string>
+    <string name="player_pause">Tạm dừng video</string>
+    <string name="player_fullscreen">Ẩn điều khiển</string>
+    <string name="player_video_label">Video</string>
+
+    <!-- Redesign UX/UI: nhóm truyền tải + FAB speed-dial -->
+    <string name="tr_percent">%1$d%%</string>
+
+    <!-- TeleVault redesign (Stitch 2026-12) -->
+    <string name="tab_dashboard">Tổng quan</string>
+    <string name="set_security">Bảo mật</string>
+    <string name="dash_e2e_badge">E2E</string>
+    <string name="dash_total_storage">Tổng dung lượng</string>
+    <string name="dash_files_uploaded">Tệp đã tải lên</string>
+    <string name="dash_categories">Phân loại tệp</string>
+    <string name="dash_see_all">Xem tất cả</string>
+    <string name="dash_cat_images">Ảnh</string>
+    <string name="dash_cat_videos">Video</string>
+    <string name="dash_cat_docs">Tài liệu</string>
+    <string name="dash_cat_other">Tệp khác</string>
+    <plurals name="dash_files_count">
+        <item quantity="other">%1$d tệp</item>
+    </plurals>
+    <string name="dash_no_files_yet">Chưa có tệp nào — hãy tải lên!</string>
+    <string name="dash_recent_activity">Hoạt động gần đây</string>
+    <string name="dash_uploaded_today">Đã tải lên hôm nay</string>
+    <plurals name="dash_uploaded_today_sub">
+        <item quantity="other">%1$d mục · %2$s</item>
+    </plurals>
+    <plurals name="tr_filter_all">
+        <item quantity="other">Tất cả (%1$d)</item>
+    </plurals>
+    <string name="tr_filter_active">Đang tải</string>
+    <string name="tr_filter_done">Hoàn tất</string>
+    <string name="tr_clear_history">Xoá lịch sử</string>
+    <string name="tr_done_today">Đã hoàn tất hôm nay</string>
+    <string name="trash_clear_all">Dọn sạch</string>
+    <string name="trash_clear_confirm_title">Dọn sạch thùng rác?</string>
+    <string name="trash_clear_confirm_body">Mọi mục trong thùng rác sẽ bị xoá vĩnh viễn khỏi Telegram. Không thể hoàn tác.</string>
+    <string name="files_folders_header">Thư mục (%1$d)</string>
+    <string name="files_files_header">Tệp (%1$d)</string>
+    <plurals name="files_folder_sub">
+        <item quantity="other">%1$d mục</item>
+    </plurals>
+    <string name="set_applock_toggle_sub">Bảo vệ ứng dụng khi mở lại hoặc sau thời gian chờ</string>
+    <!-- Popup hướng dẫn thiết lập khi mở app (thiếu bot/kênh hoặc api_id/api_hash) -->
+    <string name="setup_guide_title">Cần thiết lập</string>
+    <string name="setup_guide_subtitle">TgVault cần 2 nhóm thông tin. Nhập đủ cả hai để dùng mọi tính năng:</string>
+    <string name="setup_guide_c1_title">1. Bot + kênh Telegram</string>
+    <string name="setup_guide_c1_step1">Tạo bot: mở @BotFather, gửi /newbot rồi copy Token</string>
+    <string name="setup_guide_c1_step2">Thêm bot vào kênh riêng với quyền Quản trị viên (đăng tin, xoá, ghim)</string>
+    <string name="setup_guide_c1_step3">Nhập Token và ID kênh (bắt đầu bằng -100\u2026 hoặc @username)</string>
+    <string name="setup_guide_c1_missing">Chưa thiết lập \u2014 thiếu thì app không lưu được tệp.</string>
+    <string name="setup_guide_c2_title">2. API ID &amp; API Hash (MTProto)</string>
+    <string name="setup_guide_c2_step1">Mở my.telegram.org \u2192 API development tools</string>
+    <string name="setup_guide_c2_step2">Tạo app, rồi copy API ID (số) và API Hash (chuỗi)</string>
+    <string name="setup_guide_c2_step3">Trong TgVault: Cài đặt \u2192 Tăng tốc MTProto \u2192 dán cả hai \u2192 Lưu</string>
+    <string name="setup_guide_c2_missing">Chưa thiết lập \u2014 bật lên để phát video trực tiếp từ Telegram.</string>
+    <string name="setup_guide_open_settings">Mở Cài đặt</string>
+    <string name="setup_guide_setup_connection">Thiết lập kết nối</string>
+    <string name="setup_guide_later">Để sau</string>
+</resources>

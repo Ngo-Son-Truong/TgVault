@@ -1,0 +1,29 @@
+# Gradle / Android
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+.externalNativeBuild/
+.kotlin/
+
+# Keystore & secrets — KHÔNG commit (SPEC §14)
+*.keystore
+*.jks
+# NGOẠI LỆ (demo): keystore debug cố định để mọi build ký cùng khoá, phục vụ
+# in-app update cài đè. Chỉ là khoá debug demo — không chứa bí mật thật.
+!keystore/tgvault-debug.p12
+local.properties
+secrets.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+**/test-results/
+**/reports/
+
+# Room schemas được commit có chủ đích (SPEC §16: exportSchema) — KHÔNG ignore app/schemas/

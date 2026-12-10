@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- values/ = tiếng Anh (SPEC §15.2); bản dịch tiếng Việt ở values-vi/ -->
+<resources>
+    <string name="app_name">TgVault</string>
+
+    <!-- Điều hướng -->
+    <string name="tab_files">Files</string>
+    <string name="tab_transfers">Transfers</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Màn hình Tệp (placeholder M0; đầy đủ ở M5) -->
+    <string name="files_empty_title">No files yet</string>
+    <string name="files_empty_message">Upload your first file to your Telegram drive.</string>
+
+    <!-- Màn hình Truyền tải (placeholder M0; đầy đủ ở M6) -->
+    <string name="transfers_empty_title">No transfers</string>
+    <string name="transfers_empty_message">Your uploads and downloads will show up here.</string>
+
+    <!-- Màn hình Cài đặt (placeholder) -->
+
+    <!-- Thông báo truyền tải (M3) -->
+    <string name="notif_channel_progress">Transfer progress</string>
+    <string name="notif_channel_alerts">Transfer alerts</string>
+    <string name="notif_summary_title">Transferring files</string>
+    <string name="notif_summary_text">↑ %1$d · ↓ %2$d · %3$d%%</string>
+    <string name="notif_upload_done_title">Upload complete</string>
+    <string name="notif_download_done_title">Download complete</string>
+    <string name="notif_error_title">Transfer failed</string>
+
+    <!-- Onboarding (M4) -->
+    <string name="action_back">Back</string>
+    <string name="onb_welcome_message">Store your files in a private Telegram channel — split safely, synced automatically.</string>
+    <string name="onb_welcome_privacy">Your files live in YOUR channel. Using Telegram as storage is outside its intended purpose — keep a backup of important data.</string>
+    <string name="onb_start">Get started</string>
+    <string name="onb_create_bot_title">Create your bot</string>
+    <string name="onb_create_bot_intro">A bot is your app’s key to Telegram. Create one in a minute:</string>
+    <string name="onb_create_bot_step1">Open @BotFather in Telegram</string>
+    <string name="onb_create_bot_step2">Send /newbot and pick a name</string>
+    <string name="onb_create_bot_step3">Copy the token it gives you</string>
+    <string name="onb_open_botfather">Open @BotFather</string>
+    <string name="onb_have_token">I have a token</string>
+    <string name="onb_enter_token_title">Enter bot token</string>
+    <string name="onb_enter_token_hint">Paste the token from @BotFather. It is stored encrypted on this device only.</string>
+    <string name="onb_token_label">Bot token</string>
+    <string name="onb_paste">Paste</string>
+    <string name="onb_check_token">Check</string>
+    <string name="onb_token_ok">Connected to @%1$s</string>
+    <string name="onb_error_invalid_token">Token doesn’t work. Check and paste it again.</string>
+    <string name="onb_error_network">No connection. Check your network and try again.</string>
+    <string name="onb_error_unknown">Something went wrong. Please try again.</string>
+    <string name="onb_channel_title">Connect channel</string>
+    <string name="onb_channel_intro">Create a PRIVATE channel, then add your bot as administrator with Post, Delete and Pin permissions.</string>
+    <string name="onb_channel_waiting">Waiting for you to add the bot…</string>
+    <string name="onb_channel_manual_hint">Or enter the channel manually:</string>
+    <string name="onb_channel_manual_label">@username or -100… id</string>
+    <string name="onb_channel_manual_submit">Use this channel</string>
+    <string name="onb_error_channel">Channel not found. Check the id/username and make sure the bot is an admin.</string>
+    <string name="onb_rights_title">Checking permissions</string>
+    <string name="onb_rights_channel">Channel: %1$s</string>
+    <string name="onb_rights_checking">Checking bot permissions…</string>
+    <string name="onb_right_post">Post messages</string>
+    <string name="onb_right_delete">Delete messages</string>
+    <string name="onb_right_pin">Pin messages</string>
+    <string name="onb_rights_fix_hint">Missing permissions: open channel settings → Administrators → your bot → enable the missing ones. Already enabled? Wait a few seconds and tap Check again (Telegram can be slow to update).</string>
+    <string name="onb_rights_recheck">Check again</string>
+    <string name="onb_done_title">All set!</string>
+    <string name="onb_done_message">Your Telegram vault is connected. Start uploading your first file.</string>
+
+    <!-- Files (M5) -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="files_root">Root</string>
+    <string name="files_uploading">Uploading…</string>
+    <string name="files_upload">Upload</string>
+    <string name="files_new_folder">New folder</string>
+    <string name="files_rename">Rename</string>
+    <string name="files_trash">Move to Trash</string>
+    <string name="files_name_label">Name</string>
+    <string name="files_search_hint">Search files</string>
+    <string name="files_search_empty">No files found</string>
+    <string name="desc_close_search">Close search</string>
+    <string name="desc_search">Search</string>
+    <string name="desc_sort">Sort</string>
+    <string name="desc_more_actions">More actions</string>
+    <string name="files_sort_name">Name</string>
+    <string name="files_sort_date">Date</string>
+    <string name="files_sort_size">Size</string>
+
+    <!-- Transfers + share (M6) -->
+    <string name="tr_pause">Pause</string>
+    <string name="tr_resume">Resume</string>
+    <string name="tr_cancel">Cancel</string>
+    <string name="tr_retry">Retry</string>
+    <string name="tr_state_queued">Queued</string>
+    <string name="tr_state_running">Running</string>
+    <string name="tr_state_paused">Paused</string>
+    <string name="tr_state_failed">Failed</string>
+    <string name="tr_state_done">Done</string>
+    <string name="tr_state_cancelled">Cancelled</string>
+    <string name="files_download">Download</string>
+    <string name="files_share">Share</string>
+    <string name="share_received">Adding to upload queue…</string>
+
+    <!-- Player (M9+ streaming) -->
+    <string name="player_title">Playing</string>
+    <string name="player_buffering">Loading stream…</string>
+    <string name="player_error">Can’t play this file. Check your connection and try again.</string>
+
+    <!-- Mã hoá đầu-cuối (M7) -->
+    <string name="onb_enc_title">End-to-end encryption</string>
+    <string name="onb_enc_body">Encrypt files before they leave this device — only you can read them, not even Telegram. You can enable it later in Settings.</string>
+    <string name="onb_enc_warning">Losing your passphrase means losing ALL encrypted files — we cannot recover them.</string>
+    <string name="onb_enc_passphrase">Passphrase (min. 8 characters)</string>
+    <string name="onb_enc_passphrase_confirm">Re-enter passphrase</string>
+    <string name="onb_enc_mismatch">Passphrases don’t match</string>
+    <string name="onb_enc_ack">I understand and have memorised my passphrase</string>
+    <string name="onb_enc_enable">Enable encryption</string>
+    <string name="onb_enc_skip">Later</string>
+    <string name="set_encryption">End-to-end encryption</string>
+    <string name="set_encryption_sub">Encrypts files uploaded after it’s turned on; existing files are unchanged</string>
+    <string name="set_encryption_disable_title">Turn off encryption?</string>
+    <string name="set_encryption_disable_body">Only files uploaded afterwards will be unencrypted. Files already encrypted stay encrypted and can still be opened.</string>
+    <string name="set_encryption_wrong_pass">Incorrect passphrase</string>
+    <string name="action_confirm">Confirm</string>
+
+    <!-- Khoá app (M7-5) -->
+    <string name="lock_title">TgVault is locked</string>
+    <string name="lock_pin_hint">PIN</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_wrong_pin">Incorrect PIN</string>
+    <string name="lock_use_biometric">Use biometrics</string>
+    <string name="lock_biometric_title">Unlock TgVault</string>
+    <string name="lock_biometric_cancel">Use PIN</string>
+    <string name="set_applock">App lock</string>
+    <string name="set_applock_pin_title">Set PIN (4–8 digits)</string>
+    <string name="set_applock_pin_confirm">Re-enter PIN</string>
+    <string name="set_applock_pin_mismatch">PINs don’t match</string>
+    <string name="set_applock_change_pin">Change PIN</string>
+    <string name="set_applock_old_pin">Current PIN</string>
+    <string name="set_applock_wrong_old">Current PIN is incorrect</string>
+    <string name="set_applock_timeout">Lock after</string>
+    <string name="set_applock_timeout_immediately">Immediately in background</string>
+    <string name="set_applock_timeout_1m">1 minute</string>
+    <string name="set_applock_timeout_5m">5 minutes</string>
+    <string name="set_applock_timeout_10m">10 minutes</string>
+    <string name="set_applock_disable_title">Turn off app lock?</string>
+    <string name="set_applock_disable_body">The PIN will be deleted and the app won’t lock when backgrounded.</string>
+
+    <!-- Sao lưu / khôi phục index (M8) -->
+    <string name="set_backup">Index backup</string>
+    <string name="set_backup_last">Last backup: %1$s</string>
+    <string name="set_backup_never">Never backed up</string>
+    <string name="set_backup_now">Back up now</string>
+    <string name="set_backup_restore">Restore from Telegram</string>
+    <string name="set_backup_restore_confirm_title">Restore index from Telegram?</string>
+    <string name="set_backup_restore_confirm_body">The local file list will be REPLACED by the backup. Downloaded files on this device are not affected.</string>
+    <string name="set_backup_passphrase_title">Backup is encrypted</string>
+    <string name="set_backup_passphrase_hint">Enter the passphrase you set when enabling encryption</string>
+    <string name="backup_ok">Backup uploaded</string>
+    <string name="backup_fail">Backup failed — check your connection</string>
+    <string name="restore_ok">Restore complete</string>
+    <string name="restore_not_found">No backup found in the pinned message</string>
+    <string name="restore_wrong_pass">Incorrect passphrase</string>
+    <string name="restore_fail">Restore failed — local data is unchanged</string>
+
+    <!-- Xung đột + khôi phục onboarding (M8-3/M8-5) -->
+    <string name="conflict_title">Newer backup found (r%1$d)</string>
+    <string name="conflict_body">The backup on Telegram is newer than this device’s data. Restore it, or keep this device’s version.</string>
+    <string name="conflict_restore">Restore cloud copy</string>
+    <string name="conflict_keep_local">Keep this device</string>
+    <string name="onb_restore_title">Backup found</string>
+    <string name="onb_restore_body">This channel has a TgVault index backup (r%1$d). Restore your file list?</string>
+    <string name="onb_restore_action">Restore</string>
+    <string name="onb_restore_skip">Start fresh</string>
+    <string name="onb_restore_working">Restoring…</string>
+    <string name="preview_error">Không xem trước được tệp này</string>
+    <string name="preview_text_truncated">… (chỉ hiển thị 1 MiB đầu)</string>
+    <string name="tab_trash">Trash</string>
+    <string name="trash_title">Trash</string>
+    <string name="trash_empty">Trash is empty</string>
+    <string name="trash_empty_message">Files and folders you delete stay here temporarily so you can restore them if needed.</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_delete_forever">Delete forever</string>
+    <string name="trash_delete_confirm_title">Delete permanently?</string>
+    <string name="trash_delete_confirm_body">This item and its contents will be permanently removed from Telegram storage.</string>
+    <string name="trash_banner">Items in Trash are automatically deleted after 30 days.</string>
+    <string name="player_retry">Retry</string>
+    <string name="update_title">New version %1$s available</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_error_download">Download failed — check your connection, then tap Update to retry</string>
+    <string name="update_error_install">Couldn’t start the installer — install manually from GitHub Releases</string>
+    <string name="set_update">Updates</string>
+    <string name="set_update_check">Check for updates</string>
+    <string name="set_update_current">Current version: %1$s</string>
+    <string name="set_update_latest">You\u2019re on the latest version</string>
+    <string name="set_update_failed">Couldn\u2019t check for updates — check your connection or try again later</string>
+    <string name="set_tdlib">Video acceleration (MTProto)</string>
+    <string name="set_tdlib_hint">Streams videos directly from Telegram datacenters via MTProto (TDLib) instead of the Bot API — much faster. Get API ID and API Hash at my.telegram.org → API development tools.</string>
+    <string name="set_tdlib_api_id">API ID</string>
+    <string name="set_tdlib_api_hash">API Hash</string>
+    <string name="set_tdlib_enable">Save &amp; enable</string>
+    <string name="set_tdlib_disable">Disable</string>
+    <string name="set_tdlib_on">Enabled — videos stream via MTProto</string>
+    <string name="set_update_channel">Update channel</string>
+    <string name="set_channel_stable">Stable</string>
+    <string name="set_channel_beta">Beta</string>
+    <string name="set_channel_beta_note">Beta gets every new build right after each CI run — may be less stable. Switching back to Stable takes effect once a newer stable release exists (Android cannot install older versions over newer ones).</string>
+
+    <!-- M10-6: Giới thiệu & giấy phép -->
+    <string name="set_about">About &amp; licenses</string>
+    <string name="about_tagline">TgVault turns your private Telegram channel into a personal cloud drive — chunked, encrypted, and under your control.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_risk_body">Files live in YOUR Telegram channel via Bot API/MTProto — this is not an official Telegram storage feature. Telegram policy or limit changes may affect availability, so keep another backup of important data. TgVault is an independent app, not affiliated with Telegram.</string>
+    <string name="about_licenses">Open-source licenses</string>
+    <string name="about_licenses_body">TgVault is built on open-source software:\n\n• Jetpack Compose, Room, WorkManager, DataStore, Navigation, Hilt, Biometric, Splashscreen, Media3 ExoPlayer — Apache License 2.0\n• Kotlin, kotlinx.coroutines, kotlinx.serialization — Apache License 2.0\n• OkHttp, Retrofit — Apache License 2.0\n• Coil — Apache License 2.0\n• Timber — Apache License 2.0\n• Tink — Apache License 2.0\n• Bouncy Castle — Bouncy Castle Licence (MIT-style)\n• tdl-coroutines — Apache License 2.0\n• TDLib — Boost Software License 1.0\n• LeakCanary (debug only) — Apache License 2.0\n• Material Symbols — Apache License 2.0</string>
+    <string name="donate_section_title">Support the author</string>
+    <string name="donate_description">Choose a payment method to support the continued development of TgVault.</string>
+    <string name="donate_mbbank">MBBank</string>
+    <string name="donate_qr_title">Support via %1$s</string>
+    <string name="donate_mbbank_qr_desc">Scan this MBBank VietQR code in your banking app to transfer.</string>
+    <string name="donate_thanks">Thank you for supporting independent development.</string>
+    <string name="action_close">Close</string>
+    <string name="preview_image_title">Image preview</string>
+    <string name="preview_zoom_in">Zoom in</string>
+    <string name="preview_zoom_out">Zoom out</string>
+    <string name="preview_reset_zoom">Reset zoom</string>
+    <string name="player_play">Play video</string>
+    <string name="player_pause">Pause video</string>
+    <string name="player_fullscreen">Hide controls</string>
+    <string name="player_video_label">Video</string>
+
+    <!-- Redesign UX/UI: nhóm truyền tải + FAB speed-dial -->
+    <string name="tr_percent">%1$d%%</string>
+
+    <!-- TeleVault redesign (Stitch 2026-12) -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="set_security">Security</string>
+    <string name="dash_e2e_badge">E2E</string>
+    <string name="dash_total_storage">Total storage</string>
+    <string name="dash_files_uploaded">Files uploaded</string>
+    <string name="dash_categories">File categories</string>
+    <string name="dash_see_all">See all</string>
+    <string name="dash_cat_images">Photos</string>
+    <string name="dash_cat_videos">Videos</string>
+    <string name="dash_cat_docs">Documents</string>
+    <string name="dash_cat_other">Other files</string>
+    <plurals name="dash_files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <string name="dash_no_files_yet">No files yet — upload something!</string>
+    <string name="dash_recent_activity">Recent activity</string>
+    <string name="dash_uploaded_today">Uploaded today</string>
+    <plurals name="dash_uploaded_today_sub">
+        <item quantity="one">%1$d item · %2$s</item>
+        <item quantity="other">%1$d items · %2$s</item>
+    </plurals>
+    <plurals name="tr_filter_all">
+        <item quantity="one">All (%1$d)</item>
+        <item quantity="other">All (%1$d)</item>
+    </plurals>
+    <string name="tr_filter_active">Active</string>
+    <string name="tr_filter_done">Done</string>
+    <string name="tr_clear_history">Clear history</string>
+    <string name="tr_done_today">Completed today</string>
+    <string name="trash_clear_all">Empty trash</string>
+    <string name="trash_clear_confirm_title">Empty trash?</string>
+    <string name="trash_clear_confirm_body">All items in trash will be permanently deleted from Telegram. This cannot be undone.</string>
+    <string name="files_folders_header">Folders (%1$d)</string>
+    <string name="files_files_header">Files (%1$d)</string>
+    <plurals name="files_folder_sub">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="set_applock_toggle_sub">Protects the app when opened or after idle timeout</string>
+    <!-- Popup hướng dẫn thiết lập khi mở app (thiếu bot/kênh hoặc api_id/api_hash) -->
+    <string name="setup_guide_title">Setup needed</string>
+    <string name="setup_guide_subtitle">TgVault needs two groups of settings. Fill both in to use every feature:</string>
+    <string name="setup_guide_c1_title">1. Bot + channel</string>
+    <string name="setup_guide_c1_step1">Create a bot: open @BotFather, send /newbot, copy the token</string>
+    <string name="setup_guide_c1_step2">Add the bot to your private channel as admin (post, delete and pin messages)</string>
+    <string name="setup_guide_c1_step3">Enter the token and the channel ID (starts with -100\u2026 or @username)</string>
+    <string name="setup_guide_c1_missing">Not configured \u2014 without it the app cannot store files.</string>
+    <string name="setup_guide_c2_title">2. API ID &amp; API Hash (MTProto)</string>
+    <string name="setup_guide_c2_step1">Open my.telegram.org \u2192 API development tools</string>
+    <string name="setup_guide_c2_step2">Create an app, then copy the API ID (number) and API Hash</string>
+    <string name="setup_guide_c2_step3">In TgVault: Settings \u2192 MTProto speed-up \u2192 paste both \u2192 Save</string>
+    <string name="setup_guide_c2_missing">Not configured \u2014 enable it to stream videos straight from Telegram.</string>
+    <string name="setup_guide_open_settings">Open Settings</string>
+    <string name="setup_guide_setup_connection">Set up connection</string>
+    <string name="setup_guide_later">Later</string>
+</resources>
