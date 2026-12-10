@@ -3,6 +3,7 @@ package com.tgvault.app
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tgvault.app.core.indexbackup.IndexBackupManager
+import com.tgvault.app.domain.model.SetupGap
 import com.tgvault.app.domain.repository.ConfigRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -10,6 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -38,6 +40,35 @@ class RootViewModel
             configRepository.config
                 .map { it.appLockEnabled }
                 .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+        // ---------------- Hướng dẫn thiết lập (popup khi mở app) ----------------
+
+        /** Đóng trong phiên hiện tại — lần mở app sau hiện lại nếu vẫn thiếu cấu hình. */
+        private val _setupGuideDismissed = MutableStateFlow(false)
+
+        /** Các nhóm cấu hình còn thiếu: bot + kênh, hoặc api_id + api_hash (MTProto). */
+        val setupGuideGaps: StateFlow<List<SetupGap>> =
+            configRepository.config
+                .map { it.setupGaps }
+                .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+        /** Popup hướng dẫn hiện khi thiếu bất kỳ nhóm nào, cho tới khi người dùng nhập đủ. */
+        val setupGuideVisible: StateFlow<Boolean> =
+            combine(setupGuideGaps, _setupGuideDismissed) { gaps, dismissed ->
+                gaps.isNotEmpty() && !dismissed
+            }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+        fun dismissSetupGuide() {
+            _setupGuideDismissed.value = true
+        }
+
+        /** Thiếu bot/kênh → quay lại onboarding (clearConnection cũng đặt lại onboardingDone). */
+        fun restartConnectionSetup() {
+            viewModelScope.launch {
+                runCatching { configRepository.clearConnection() }
+                    .onFailure { Timber.w(it, "làm lại kết nối bot/kênh thất bại") }
+            }
+        }
 
         /** M8-3 (FR-IDX-4): revision trên cloud MỚI HƠN máy → hỏi người dùng khi mở app. */
         private val _cloudNewerRevision = MutableStateFlow<Long?>(null)

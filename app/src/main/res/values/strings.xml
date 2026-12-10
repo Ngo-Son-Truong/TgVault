@@ -275,4 +275,20 @@
         <item quantity="other">%1$d items</item>
     </plurals>
     <string name="set_applock_toggle_sub">Protects the app when opened or after idle timeout</string>
+    <!-- Popup hướng dẫn thiết lập khi mở app (thiếu bot/kênh hoặc api_id/api_hash) -->
+    <string name="setup_guide_title">Setup needed</string>
+    <string name="setup_guide_subtitle">TgVault needs two groups of settings. Fill both in to use every feature:</string>
+    <string name="setup_guide_c1_title">1. Bot + channel</string>
+    <string name="setup_guide_c1_step1">Create a bot: open @BotFather, send /newbot, copy the token</string>
+    <string name="setup_guide_c1_step2">Add the bot to your private channel as admin (post, delete and pin messages)</string>
+    <string name="setup_guide_c1_step3">Enter the token and the channel ID (starts with -100\u2026 or @username)</string>
+    <string name="setup_guide_c1_missing">Not configured \u2014 without it the app cannot store files.</string>
+    <string name="setup_guide_c2_title">2. API ID &amp; API Hash (MTProto)</string>
+    <string name="setup_guide_c2_step1">Open my.telegram.org \u2192 API development tools</string>
+    <string name="setup_guide_c2_step2">Create an app, then copy the API ID (number) and API Hash</string>
+    <string name="setup_guide_c2_step3">In TgVault: Settings \u2192 MTProto speed-up \u2192 paste both \u2192 Save</string>
+    <string name="setup_guide_c2_missing">Not configured \u2014 enable it to stream videos straight from Telegram.</string>
+    <string name="setup_guide_open_settings">Open Settings</string>
+    <string name="setup_guide_setup_connection">Set up connection</string>
+    <string name="setup_guide_later">Later</string>
 </resources>

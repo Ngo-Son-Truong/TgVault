@@ -13,12 +13,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.tgvault.app.RootViewModel
 import com.tgvault.app.core.designsystem.MotionConfig
 import com.tgvault.app.core.designsystem.MotionSpecs
 import com.tgvault.app.core.designsystem.currentMotionConfig
 import com.tgvault.app.core.util.FileUtils
 import com.tgvault.app.feature.dashboard.DashboardScreen
 import com.tgvault.app.feature.files.FilesScreen
+import com.tgvault.app.feature.onboarding.SetupGuideDialog
 import com.tgvault.app.feature.preview.PlayerScreen
 import com.tgvault.app.feature.preview.PreviewScreen
 import com.tgvault.app.feature.settings.SettingsScreen
@@ -33,7 +35,7 @@ private const val FILES_CATEGORY_ROUTE = "files/category/{category}"
  * Chuyển tab: fade-through (SPEC §15.4) qua MotionSpecs.
  */
 @Composable
-fun TgVaultNavHost() {
+fun TgVaultNavHost(rootViewModel: RootViewModel) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -156,5 +158,17 @@ fun TgVaultNavHost() {
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
+
+        // Popup hướng dẫn thiết lập — hiện khi thiếu bot/kênh hoặc api_id/api_hash
+        SetupGuideDialog(
+            rootViewModel = rootViewModel,
+            onOpenSettings = {
+                navController.navigate(TopLevelDestination.SETTINGS.route) {
+                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+        )
     }
 }

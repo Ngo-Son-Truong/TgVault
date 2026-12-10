@@ -100,7 +100,7 @@ class MainActivity : FragmentActivity() {
                     onboardingDone == false -> OnboardingScreen()
                     else -> {
                         NotificationPermissionEffect()
-                        TgVaultNavHost()
+                        TgVaultNavHost(rootViewModel)
                         // M8-3 (FR-IDX-4): bản sao lưu cloud mới hơn → hỏi khôi phục
                         CloudNewerDialog(rootViewModel)
                         UpdateDialog(rootViewModel)

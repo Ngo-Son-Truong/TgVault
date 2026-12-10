@@ -26,6 +26,16 @@ data class DriveConfig(
     /** true = nhận bản BETA (pre-release, mới nhất sau mỗi CI build); false = chính thức. */
     val updateBetaChannel: Boolean,
 ) {
+    /**
+     * Nhóm cấu hình còn thiếu — popup hướng dẫn hiện mỗi lần mở app khi list không rỗng:
+     * BOT_CHANNEL = bot token + id kênh (đường Bot API), MTPROTO = api_id + api_hash.
+     */
+    val setupGaps: List<SetupGap>
+        get() = buildList {
+            if (chatId == null || botUsername.isNullOrEmpty()) add(SetupGap.BOT_CHANNEL)
+            if (tdlibApiId == null || tdlibApiHash.isNullOrBlank()) add(SetupGap.MTPROTO)
+        }
+
     companion object {
         val DEFAULT =
             DriveConfig(
@@ -54,3 +64,6 @@ data class DriveConfig(
 }
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+/** Nhóm cấu hình thiết lập còn thiếu (xem [DriveConfig.setupGaps]). */
+enum class SetupGap { BOT_CHANNEL, MTPROTO }

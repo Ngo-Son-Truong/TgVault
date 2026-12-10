@@ -271,4 +271,20 @@
         <item quantity="other">%1$d mục</item>
     </plurals>
     <string name="set_applock_toggle_sub">Bảo vệ ứng dụng khi mở lại hoặc sau thời gian chờ</string>
+    <!-- Popup hướng dẫn thiết lập khi mở app (thiếu bot/kênh hoặc api_id/api_hash) -->
+    <string name="setup_guide_title">Cần thiết lập</string>
+    <string name="setup_guide_subtitle">TgVault cần 2 nhóm thông tin. Nhập đủ cả hai để dùng mọi tính năng:</string>
+    <string name="setup_guide_c1_title">1. Bot + kênh Telegram</string>
+    <string name="setup_guide_c1_step1">Tạo bot: mở @BotFather, gửi /newbot rồi copy Token</string>
+    <string name="setup_guide_c1_step2">Thêm bot vào kênh riêng với quyền Quản trị viên (đăng tin, xoá, ghim)</string>
+    <string name="setup_guide_c1_step3">Nhập Token và ID kênh (bắt đầu bằng -100\u2026 hoặc @username)</string>
+    <string name="setup_guide_c1_missing">Chưa thiết lập \u2014 thiếu thì app không lưu được tệp.</string>
+    <string name="setup_guide_c2_title">2. API ID &amp; API Hash (MTProto)</string>
+    <string name="setup_guide_c2_step1">Mở my.telegram.org \u2192 API development tools</string>
+    <string name="setup_guide_c2_step2">Tạo app, rồi copy API ID (số) và API Hash (chuỗi)</string>
+    <string name="setup_guide_c2_step3">Trong TgVault: Cài đặt \u2192 Tăng tốc MTProto \u2192 dán cả hai \u2192 Lưu</string>
+    <string name="setup_guide_c2_missing">Chưa thiết lập \u2014 bật lên để phát video trực tiếp từ Telegram.</string>
+    <string name="setup_guide_open_settings">Mở Cài đặt</string>
+    <string name="setup_guide_setup_connection">Thiết lập kết nối</string>
+    <string name="setup_guide_later">Để sau</string>
 </resources>
