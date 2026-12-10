@@ -31,10 +31,11 @@ data class DriveConfig(
      * BOT_CHANNEL = bot token + id kênh (đường Bot API), MTPROTO = api_id + api_hash.
      */
     val setupGaps: List<SetupGap>
-        get() = buildList {
-            if (chatId == null || botUsername.isNullOrEmpty()) add(SetupGap.BOT_CHANNEL)
-            if (tdlibApiId == null || tdlibApiHash.isNullOrBlank()) add(SetupGap.MTPROTO)
-        }
+        get() =
+            buildList {
+                if (chatId == null || botUsername.isNullOrEmpty()) add(SetupGap.BOT_CHANNEL)
+                if (tdlibApiId == null || tdlibApiHash.isNullOrBlank()) add(SetupGap.MTPROTO)
+            }
 
     companion object {
         val DEFAULT =
