@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon chính thức (M10-6): nền gradient #2AABEE→#1D87C4 + glyph đám mây-két.
+     Nguồn: assets-src/icon_master.png → script tách layer (glyph trong safe zone 66%). -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/icon_bg" />
+    <foreground android:drawable="@mipmap/icon_fg" />
+    <monochrome android:drawable="@mipmap/icon_fg" />
+</adaptive-icon>
