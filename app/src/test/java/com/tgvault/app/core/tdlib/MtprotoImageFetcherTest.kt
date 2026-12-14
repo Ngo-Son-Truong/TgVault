@@ -41,7 +41,7 @@ class MtprotoImageFetcherTest {
             val done = File(dir, "done.bin").apply { writeBytes(payload) }
             val client = mockk<TdFileClient>()
             coEvery { client.resolveRemoteFile(REMOTE_ID) } returns state(false, pending)
-            coEvery { client.startDownload(FILE_ID, 0L, 32) } returns state(false, pending)
+            coEvery { client.startDownload(FILE_ID, 0L, 32, 0L) } returns state(false, pending)
             // Flow phát NGAY sự kiện hoàn tất khi được collect (mô phỏng updateFile
             // đến trước khi vòng lặp quét hàng đợi chạy).
             every { client.watchFile(FILE_ID) } returns flowOf(state(true, done))
@@ -49,7 +49,7 @@ class MtprotoImageFetcherTest {
             val result = downloadImageChunkWithMtproto(client, REMOTE_ID, payload.size.toLong())
 
             assertArrayEquals(payload, result)
-            coVerify(exactly = 1) { client.startDownload(FILE_ID, 0L, 32) }
+            coVerify(exactly = 1) { client.startDownload(FILE_ID, 0L, 32, 0L) }
         }
     }
 
@@ -64,7 +64,7 @@ class MtprotoImageFetcherTest {
             val result = downloadImageChunkWithMtproto(client, REMOTE_ID, payload.size.toLong())
 
             assertArrayEquals(payload, result)
-            coVerify(exactly = 0) { client.startDownload(any(), any(), any()) }
+            coVerify(exactly = 0) { client.startDownload(any(), any(), any(), any()) }
             verify(exactly = 0) { client.watchFile(any()) }
         }
     }

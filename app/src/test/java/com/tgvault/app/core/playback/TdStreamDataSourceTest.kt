@@ -110,6 +110,7 @@ class TdStreamDataSourceTest {
             fileId: Int,
             offset: Long,
             priority: Int,
+            limit: Long,
         ): TdFileState? {
             downloads.incrementAndGet()
             val flow = flows[fileId] ?: return null
@@ -118,11 +119,13 @@ class TdStreamDataSourceTest {
             thread {
                 val start = idx * chunkSize
                 val len = chunks[idx].plainSizeBytes.toInt()
+                // limit > 0: chỉ ghi tới offset+limit (cửa sổ có giới hạn như TDLib thật)
+                val cap = if (limit > 0) minOf(len.toLong(), offset + limit).toInt() else len
                 RandomAccessFile(flow.value.localPath, "rw").use { raf ->
                     raf.seek(offset)
                     var p = offset.toInt()
-                    while (p < len) {
-                        val n = minOf(2, len - p)
+                    while (p < cap) {
+                        val n = minOf(2, cap - p)
                         raf.write(content, start + p, n)
                         p += n
                         flow.value =
@@ -143,13 +146,17 @@ class TdStreamDataSourceTest {
         override suspend fun cancelDownload(fileId: Int) = Unit
     }
 
-    private fun newSource(td: TdFileClient): TdStreamDataSource =
+    private fun newSource(
+        td: TdFileClient,
+        windowLimitBytes: Long = TdStreamDataSource.WINDOW_LIMIT_BYTES,
+    ): TdStreamDataSource =
         TdStreamDataSource(
             node = node,
             chunks = chunks,
             td = td,
             prefetchExecutor = Executor { it.run() },
             windowAlignBytes = 1,
+            windowLimitBytes = windowLimitBytes,
         )
 
     private fun readAll(ds: TdStreamDataSource): ByteArray {
@@ -205,6 +212,17 @@ class TdStreamDataSourceTest {
         assertArrayEquals(content.copyOfRange(26, content.size), readAll(ds))
         ds.close()
         assertTrue(td.offsetByChunk[3] == 2L)
+    }
+
+    @Test
+    fun `cửa sổ giới hạn — đọc vượt limit thì dời cửa sổ, không tải trọn chunk`() {
+        val td = FakeTdClient()
+        // limit=4 byte: cửa sổ đầu của chunk0 chỉ tải [0,4) → đọc byte 4+ phải dời về 4
+        val ds = newSource(td, windowLimitBytes = 4)
+        ds.open(DataSpec(Uri.parse("tgvault://tdstream/n1")))
+        assertArrayEquals(content, readAll(ds))
+        ds.close()
+        assertTrue("cửa sổ chunk0 phải dời tới byte 4", td.offsetByChunk[0] == 4L)
     }
 
     @Test

@@ -205,9 +205,10 @@ class PlayerViewModel
             const val MIN_BUFFER_MS = 20_000
             const val MAX_BUFFER_MS = 50_000
 
-            /** Chỉ cần ~0,7s dữ liệu là bắt đầu phát (mặc định 2,5s). */
-            const val BUFFER_FOR_PLAYBACK_MS = 700
-            const val BUFFER_FOR_REBUFFER_MS = 1_500
+            /** Bắt đầu phát với 2,5s đệm; hồi sau mỗi lần khựng với 5s — mạng chập chờn
+             *  không tái khựng ngay sau 1,5s (nguyên nhân "xem chưa tải là khựng"). */
+            const val BUFFER_FOR_PLAYBACK_MS = 2_500
+            const val BUFFER_FOR_REBUFFER_MS = 5_000
 
             /** Buffer RAM lớn (64MB) — đủ giữ 20s+ video bitrate cao, load task sống lâu. */
             const val TARGET_BUFFER_BYTES = 64 * 1024 * 1024

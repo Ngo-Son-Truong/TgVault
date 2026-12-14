@@ -34,7 +34,7 @@ internal suspend fun downloadImageChunkWithMtproto(
                             }
                         try {
                             var current =
-                                tdFileClient.startDownload(fileId, 0L, MT_PROTO_PRIORITY)
+                                tdFileClient.startDownload(fileId, 0L, MT_PROTO_PRIORITY, 0L)
                                     ?: return@coroutineScope null
                             while (!current.completed) {
                                 val update = withTimeoutOrNull(MT_PROTO_POLL_MS) { updates.receive() }

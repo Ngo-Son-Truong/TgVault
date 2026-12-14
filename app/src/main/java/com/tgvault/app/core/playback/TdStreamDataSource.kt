@@ -25,14 +25,15 @@ import java.util.concurrent.atomic.AtomicBoolean
  * server trung gian api.telegram.org).
  *
  * Mô hình:
- * - Bot API file_id → TDLib `getRemoteFile` → file nội bộ → `downloadFile(offset, limit=0)`
- *   tải dần vào cache của TDLib; ta ĐỌC XUYÊN prefix đã tải (read-through) qua file local.
+ * - Bot API file_id → TDLib `getRemoteFile` → file nội bộ → `downloadFile(offset, limit)`
+ *   tải CỬA SỔ [offset, offset+limit) với limit = [WINDOW_LIMIT_BYTES] — KHÔNG kéo trọn
+ *   file về đĩa: cache chỉ lớn bằng phần đã xem + cửa sổ nhìn trước (~2 chunk).
  * - Byte đọc được nằm trong cửa sổ [downloadOffset, downloadOffset+prefix): mở ở giữa chunk
- *   thì đặt offset = vị trí cần (TDLib tải từ đó về cuối), tua NGƯỢC trước cửa sổ thì
- *   gọi lại downloadFile với offset mới (TDLib chuyển cửa sổ, giữ nguyên phần đã tải).
- * - Prefetch: chunk kế khởi động khi chunk hiện tại được 50% + dây chuyền tới hết file;
- *   download của TDLib TIẾP TỤC ngầm cả khi DataSource close (cache của TDLib) — chỉ dừng
- *   khi [shutdown] bật (player bị huỷ).
+ *   thì đặt offset = vị trí cần; đọc vượt đầu cửa sổ (prefix đã chạm limit) → dời cửa sổ
+ *   tới điểm đọc; tua NGƯỢC trước cửa sổ cũng dời về — TDLib giữ phần đã tải trên đĩa.
+ * - Prefetch: chunk kế khởi động khi chunk hiện tại được 50%; dây chuyền chỉ khi chunk
+ *   ĐÃ TẢI HẾT (tức người xem đã đi qua tới đó) — không tự tải hết file. Đóng player →
+ *   [shutdown] huỷ download đang chạy.
  */
 @UnstableApi
 class TdStreamDataSource(
@@ -42,6 +43,7 @@ class TdStreamDataSource(
     private val prefetchExecutor: Executor,
     private val shutdown: AtomicBoolean = AtomicBoolean(false),
     private val windowAlignBytes: Long = WINDOW_ALIGN_BYTES,
+    private val windowLimitBytes: Long = WINDOW_LIMIT_BYTES,
 ) : DataSource {
     private var opened = false
     private var position = 0L
@@ -82,6 +84,10 @@ class TdStreamDataSource(
 
         @Volatile
         var started = false
+
+        /** Một watcher (watchWindow) đang sống cho chunk này — dùng để tránh tái kích hoạt trùng. */
+        @Volatile
+        var watching = false
 
         @Volatile
         var overlapFired = false
@@ -158,9 +164,8 @@ class TdStreamDataSource(
         val chunkLen = chunks[chunkIdx].plainSizeBytes
 
         val st = ensureChunk(chunkIdx, within, PRIORITY_FOREGROUND)
-        // Seek: điểm đọc nằm NGOÀI cửa sổ tải (trước windowStart, hoặc xa hơn đầu tải
-        // quá REPOSITION_GAP) → dời cửa sổ TDLib tới điểm tua thay vì chờ tải lọt phần
-        // giữa (đây là nguyên nhân "tua là đứng im": cửa sổ cũ ở đầu file, chờ tới 90%).
+        // Điểm đọc nằm ngoài cửa sổ (trước windowStart, hoặc cửa sổ đã chạm limit) →
+        // dời cửa sổ TDLib tới điểm cần thay vì chờ tải lọt phần giữa ("tua là đứng im").
         requestWindow(st, within)
 
         val end = waitReadable(st, within, chunkLen)
@@ -190,8 +195,13 @@ class TdStreamDataSource(
     ) {
         if (st.completed) return
         val head = st.windowStart + st.prefix
-        val outOfWindow = within < st.windowStart || within > head + REPOSITION_GAP_BYTES
-        if (!outOfWindow) return
+        val readable = within >= st.windowStart && within < head
+        if (readable) return
+        // Ngoài cửa sổ hiện tại: vượt [windowStart, windowStart+limit) là cửa sổ đã ĐẦY
+        // (TDLib dừng ở limit, KHÔNG tự tải thêm) → phải dời; trước windowStart → tua
+        // ngược; còn lại → byte vẫn đang tới, chờ update.
+        val tooFar = within >= st.windowStart + windowLimitBytes
+        if (within >= st.windowStart && !tooFar) return
         val aligned = within / windowAlignBytes * windowAlignBytes
         st.windowStart = aligned
         st.prefix = 0
@@ -199,8 +209,14 @@ class TdStreamDataSource(
         if (fid >= 0) {
             streamExecutor.execute {
                 runBlocking {
-                    val moved = td.startDownload(fid, aligned, PRIORITY_FOREGROUND)
+                    val moved = td.startDownload(fid, aligned, PRIORITY_FOREGROUND, windowLimitBytes)
                     if (moved != null) st.update(moved) else st.fail(IOException("downloadFile thất bại khi seek"))
+                    // Watcher đã thoát vì cửa sổ cũ đầy → tái kích hoạt cho cửa sổ mới
+                    val respawn =
+                        synchronized(st.lock) {
+                            !st.watching && !st.completed && !shutdown.get() && st.windowStart == aligned
+                        }
+                    if (respawn) watchWindow(st, fid, PRIORITY_FOREGROUND)
                 }
             }
         }
@@ -268,7 +284,7 @@ class TdStreamDataSource(
         return st
     }
 
-    /** Nhiệm vụ nền: resolve → startDownload → collect updateFile tới khi xong/đóng. */
+    /** Nhiệm vụ nền: resolve → theo dõi cửa sổ tải của chunk. */
     private fun runChunk(
         st: ChunkState,
         priority: Int,
@@ -282,22 +298,52 @@ class TdStreamDataSource(
                         ?: throw IOException("TDLib không resolve được file của chunk ${st.idx}")
                 st.update(resolved)
                 // Đọc windowStart MỚI NHẤT — seek có thể đã dời cửa sổ trong lúc resolve
-                td.startDownload(resolved.fileId, st.windowStart, priority)?.let(st::update)
-                td.watchFile(resolved.fileId)
-                    .takeWhile { s ->
-                        st.update(s)
-                        maybeOverlapPrefetch(st, s)
-                        !s.completed && !shutdown.get()
-                    }
-                    .collect()
-                if (shutdown.get()) {
-                    td.cancelDownload(resolved.fileId)
-                } else {
-                    onChunkComplete(st.idx)
-                }
+                watchWindow(st, resolved.fileId, priority)
             } catch (e: Exception) {
                 st.fail(e)
             }
+        }
+    }
+
+    /**
+     * Theo dõi MỘT cửa sổ tải: thoát khi file xong (→ dây chuyền prefetch), khi cửa sổ
+     * chạm limit (đọc vượt sẽ dời cửa sổ + tái kích hoạt watcher), hoặc shutdown (→ huỷ).
+     */
+    private suspend fun watchWindow(
+        st: ChunkState,
+        fid: Int,
+        priority: Int,
+    ) {
+        var fullyDone = false
+        var watchedFrom = -1L
+        st.watching = true
+        try {
+            td.startDownload(fid, st.windowStart, priority, windowLimitBytes)?.let(st::update)
+            watchedFrom = st.windowStart
+            td.watchFile(fid)
+                .takeWhile { s ->
+                    st.update(s)
+                    maybeOverlapPrefetch(st, s)
+                    if (s.completed) fullyDone = true
+                    val windowFull =
+                        !s.completed &&
+                            s.downloadOffset + s.downloadedPrefixSize >= st.windowStart + windowLimitBytes
+                    !s.completed && !windowFull && !shutdown.get()
+                }
+                .collect()
+            val respawn =
+                synchronized(st.lock) {
+                    st.watching = false
+                    !st.completed && !shutdown.get() && st.windowStart != watchedFrom
+                }
+            when {
+                fullyDone -> onChunkComplete(st.idx)
+                shutdown.get() -> td.cancelDownload(fid)
+                respawn -> streamExecutor.execute { runBlocking { watchWindow(st, fid, priority) } }
+            }
+        } catch (e: Exception) {
+            synchronized(st.lock) { st.watching = false }
+            throw e
         }
     }
 
@@ -338,8 +384,8 @@ class TdStreamDataSource(
 
     override fun close() {
         opened = false
-        // KHÔNG cancel download TDLib: cứ để TDLib đổ đầy cache của nó — lần mở sau
-        // (chu kỳ load task của ExoPlayer) đọc tiếp ngay. Chỉ shutdown mới cancel.
+        // KHÔNG cancel download TDLib: cửa sổ tải tự dừng ở limit của nó — phần đã tải
+        // giữ lại để lần mở sau đọc tiếp ngay. Chỉ shutdown (player bị huỷ) mới cancel.
         synchronized(states) {
             states.values.forEach { st -> synchronized(st.lock) { st.lock.notifyAll() } }
         }
@@ -382,8 +428,8 @@ class TdStreamDataSource(
         /** Offset cửa sổ tải align 1MB (bội số part 256KB của TDLib). */
         const val WINDOW_ALIGN_BYTES = 1024L * 1024
 
-        /** Seek vượt đầu tải quá 4MB → dời cửa sổ thay vì chờ tải lọt phần giữa. */
-        private const val REPOSITION_GAP_BYTES = 4L * 1024 * 1024
+        /** Giới hạn mỗi cửa sổ tải (limit của downloadFile):16MB — không kéo trọn file. */
+        const val WINDOW_LIMIT_BYTES = 16L * 1024 * 1024
 
         /** Watchdog: 5s/hiệp × 4 hiệp không tiến triển → lỗi hoá thay vì treo im. */
         private const val PROGRESS_WATCHDOG_MS = 5_000L

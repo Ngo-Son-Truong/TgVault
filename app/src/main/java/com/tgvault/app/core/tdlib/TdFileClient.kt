@@ -29,11 +29,16 @@ interface TdFileClient {
     /** file_id kiểu Bot API → file TDLib (id nội bộ + kích thước). null = lỗi. */
     suspend fun resolveRemoteFile(remoteFileId: String): TdFileState?
 
-    /** Bắt đầu (hoặc chuyển cửa sổ) tải; priority 1-32 (cao hơn = được tải trước). */
+    /**
+     * Bắt đầu (hoặc chuyển cửa sổ) tải; priority 1-32 (cao hơn = được tải trước).
+     * [limit] > 0 = tải tối đa limit byte từ offset (cửa sổ có giới hạn — KHÔNG kéo
+     * trọn file về); 0 = tới hết file (chỉ dùng cho ảnh cần đủ byte).
+     */
     suspend fun startDownload(
         fileId: Int,
         offset: Long,
         priority: Int,
+        limit: Long,
     ): TdFileState?
 
     /** Flow cập nhật trạng thái file (từ updateFile); kết thúc khi client không sẵn sàng. */
@@ -64,10 +69,11 @@ class TdlFileClient
             fileId: Int,
             offset: Long,
             priority: Int,
+            limit: Long,
         ): TdFileState? {
             val c = session.readyClient() ?: return null
-            // limit = 0 → tải tới hết file; synchronous = false → trả ngay, theo dõi qua watchFile
-            return when (val r = c.downloadFile(fileId, priority, offset, 0, false)) {
+            // limit > 0 → tải tối đa limit byte (cửa sổ stream); synchronous = false → trả ngay
+            return when (val r = c.downloadFile(fileId, priority, offset, limit, false)) {
                 is TdlResult.Success -> r.result.toState()
                 is TdlResult.Failure -> {
                     Timber.w("downloadFile(%d) lỗi %d: %s", fileId, r.code, r.message)
